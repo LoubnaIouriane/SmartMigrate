@@ -87,7 +87,7 @@ npx playwright install chromium --only-shell
 npm run test:e2e
 ```
 
-La suite démarre Vite et Spring Boot avec H2 en mémoire. Elle utilise les ports 5173 et 8080. Fermez les instances qui occupent ces ports avant de la lancer. Python est requis pour préparer le ZIP pilote.
+La suite démarre Vite et Spring Boot avec H2 en mémoire. Elle utilise les ports 5173 et 8080. Fermez les instances qui occupent ces ports avant de la lancer. Python est requis pour préparer le ZIP pilote. Si les deux serveurs de test tournent déjà, définissez SMARTMIGRATE_E2E_EXTERNAL=1 pour utiliser ces instances. Pour des ports différents, définissez SMARTMIGRATE_E2E_URL côté Playwright et SMARTMIGRATE_API_TARGET côté Vite.
 
 Le test traverse les écrans React et appelle les vraies API. Il vérifie l’import ZIP, le filtre, le graphe, les relations, le renommage et le déplacement persistés, la validation du plan, la génération, le rapport, le journal et le téléchargement. Un scénario mobile vérifie le formulaire Git et la réponse du serveur à une URL incompatible.
 

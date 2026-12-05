@@ -5,9 +5,9 @@ export default defineConfig({
   timeout: 330_000,
   expect: { timeout: 10_000 },
   workers: 1,
-  use: { baseURL: 'http://127.0.0.1:5173', trace: 'retain-on-failure' },
+  use: { baseURL: process.env.SMARTMIGRATE_E2E_URL || 'http://127.0.0.1:5173', trace: 'retain-on-failure' },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-  webServer: [
+  webServer: process.env.SMARTMIGRATE_E2E_EXTERNAL === '1' ? undefined : [
     {
       command: process.env.SMARTMIGRATE_E2E_BACKEND_COMMAND || 'mvn spring-boot:run',
       cwd: '../backend',
