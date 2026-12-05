@@ -1,0 +1,6 @@
+**
+!demo/
+!demo/smart-postal-demo/
+!demo/smart-postal-demo/pom.xml
+!demo/smart-postal-demo/src/
+!demo/smart-postal-demo/src/**

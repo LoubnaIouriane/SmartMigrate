@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: smartmigrate
+      POSTGRES_USER: ${DATABASE_USER:-smartmigrate}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?Configurez DATABASE_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - metadata:/var/lib/postgresql/data
+volumes:
+  metadata:
