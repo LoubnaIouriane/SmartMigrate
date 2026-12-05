@@ -27,7 +27,7 @@ Pour PostgreSQL, copiez `.env.example` en `.env`, renseignez le mot de passe, pu
 
 ```sh
 cd backend
-mvn spring-boot:run -Dspring-boot.run.profiles=postgres
+mvn spring-boot:run "-Dspring-boot.run.profiles=postgres"
 ```
 
 ## Démonstration Shipment et Billing

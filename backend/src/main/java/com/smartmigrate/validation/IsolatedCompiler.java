@@ -30,6 +30,9 @@ public class IsolatedCompiler {
         Process process = null;
         var log = new ByteArrayOutputStream();
         try {
+            if (!imageAvailable()) {
+                return new Build(name, "UNAVAILABLE", "Moteur Docker ou image de compilation indisponible.");
+            }
             process = new ProcessBuilder("docker", "run", "--rm", "--name", container, "--pull=never",
                     "--network=none", "--read-only", "--memory=768m", "--memory-swap=768m", "--cpus=1",
                     "--pids-limit=128", "--cap-drop=ALL", "--security-opt=no-new-privileges",
@@ -71,6 +74,17 @@ public class IsolatedCompiler {
                     Thread.currentThread().interrupt();
                 }
             }
+        }
+    }
+
+    private boolean imageAvailable() throws IOException, InterruptedException {
+        Process check = new ProcessBuilder("docker", "image", "inspect", image)
+                .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+                .redirectError(ProcessBuilder.Redirect.DISCARD).start();
+        try {
+            return check.waitFor(10, TimeUnit.SECONDS) && check.exitValue() == 0;
+        } finally {
+            if (check.isAlive()) check.destroyForcibly();
         }
     }
 }

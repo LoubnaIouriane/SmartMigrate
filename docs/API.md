@@ -25,7 +25,7 @@ Le préfixe des routes est `/api/projects`. `{id}` est l’identifiant UUID du p
 
 `Analysis` contient `components`, `edges` et `notes`. Un composant contient `id` (nom qualifié), `name`, `packageName`, `kind`, `file` (relatif au projet importé), `annotations`, `imports`, `bootstrap` et `interfaceType`. Une relation `Edge` contient `from`, `to`, `relation` et `weight`. Les types de démarrage sont exclus des groupes.
 
-`Plan` contient `groups`, `approved`, `crossings`, `internalWeight` et `crossWeight`. Un groupe porte un nom unique en minuscules avec tirets et des identifiants de composants. Chaque composant métier figure exactement une fois. Après génération, un nouvel import est requis pour tester un découpage différent.
+`Plan` contient `groups`, `approved`, `crossings`, `internalWeight` et `crossWeight`. Un groupe porte un nom unique en minuscules avec tirets et des identifiants de composants. Chaque composant métier figure exactement une fois. L’interface retire les groupes vidés par un déplacement au moment de l’enregistrement. Après génération, un nouvel import est requis pour tester un découpage différent.
 
 `Job` contient `status`, `message`, `runId`, `services` et `notes`. Interrogez la route de consultation pendant les opérations asynchrones. `Report` contient `builds` et `notes`. Chaque résultat indique `service`, `status` (PASSED, FAILED, TIMEOUT ou UNAVAILABLE) et `log`. `VALIDATED` signifie que le rapport a été produit. Le statut de chaque service indique le résultat de sa compilation.
 

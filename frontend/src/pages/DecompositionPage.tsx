@@ -25,7 +25,7 @@ export default function DecompositionPage() {
   function save(approve: boolean) {
     if (!value) return
     void action.run(async () => {
-      let next = draft ? await projects.save(id, draft) : plan
+      let next = draft ? await projects.save(id, draft.filter(group => group.components.length > 0)) : plan
       if (approve) next = await projects.approve(id)
       setValue({ project: await projects.get(id), plan: next })
       setDraft(undefined)
