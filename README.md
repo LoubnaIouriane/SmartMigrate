@@ -76,4 +76,21 @@ docker-compose.yml            PostgreSQL local
 .env.example                  variables PostgreSQL sans identifiants sensibles
 ```
 
+### Vérification de l’interface dans Chromium
+
+Depuis la racine, installez les dépendances frontend et le navigateur de test.
+
+```sh
+cd frontend
+npm ci
+npx playwright install chromium --only-shell
+npm run test:e2e
+```
+
+La suite démarre Vite et Spring Boot avec H2 en mémoire. Elle utilise les ports 5173 et 8080. Fermez les instances qui occupent ces ports avant de la lancer. Python est requis pour préparer le ZIP pilote.
+
+Le test traverse les écrans React et appelle les vraies API. Il vérifie l’import ZIP, le filtre, le graphe, les relations, le renommage et le déplacement persistés, la validation du plan, la génération, le rapport, le journal et le téléchargement. Un scénario mobile vérifie le formulaire Git et la réponse du serveur à une URL incompatible.
+
+La compilation Docker doit réussir pour les deux services lorsque `SMARTMIGRATE_REQUIRE_DOCKER=1`. L’intégration continue utilise ce mode. L’option `SMARTMIGRATE_TEST_PUBLIC_GIT=1` ajoute un scénario d’import public qui requiert l’accès à GitHub.
+
 Voir le [contrat REST](docs/API.md) et la [répartition du travail](docs/repartition.md).
